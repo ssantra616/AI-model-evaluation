@@ -1,0 +1,30 @@
+# Render Blueprint for Verity AI FastAPI Backend + PostgreSQL
+services:
+  - type: web
+    name: verity-ai-api
+    env: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: VERITY_ENV
+        value: production
+      - key: VERITY_SECRET_KEY
+        generateValue: true
+      - key: VERITY_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: VERITY_ALLOWED_ORIGINS
+        sync: false  # Set to deployed Streamlit Community Cloud URL
+      - key: DATABASE_URL
+        fromDatabase:
+          name: verity-ai-db
+          property: connectionString
+      - key: VERITY_BOOTSTRAP_ADMIN_USER
+        sync: false
+      - key: VERITY_BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: verity-ai-db
+    databaseName: verity_ai
+    user: verity_user
+    plan: basic-256mb

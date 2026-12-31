@@ -1,0 +1,16 @@
+# Core platform stack (sqlite3 is built into the Python standard library)
+fastapi
+uvicorn
+pydantic
+PyJWT
+python-dotenv
+pandas
+deepeval
+streamlit
+plotly
+reportlab
+requests
+
+# Testing
+pytest
+httpx
